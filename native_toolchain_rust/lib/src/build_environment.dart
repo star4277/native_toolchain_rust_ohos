@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:code_assets/code_assets.dart';
+import 'package:code_assets_ohos/code_assets.dart';
 import 'package:meta/meta.dart';
 import 'package:native_toolchain_rust/src/config_mapping.dart';
 import 'package:native_toolchain_rust/src/exception.dart';
@@ -33,12 +33,87 @@ interface class BuildEnvironmentFactory {
             .join(':'),
       },
 
+      if (codeConfig.rustTargetOS == OS.ohos)
+        ...OhosBuildEnvironmentFactory(
+          environment: {...Platform.environment, ...userEnvironment},
+        ).createBuildEnvVars(codeConfig: codeConfig),
+
       if (codeConfig.targetOS == OS.android)
         ...const AndroidBuildEnvironmentFactory().createBuildEnvVars(
           codeConfig: codeConfig,
           userEnvironment: userEnvironment,
           cargoConfigSearchDirectories: cargoConfigSearchDirectories,
         ),
+    };
+  }
+}
+
+@internal
+interface class OhosBuildEnvironmentFactory {
+  const OhosBuildEnvironmentFactory({this.environment});
+
+  final Map<String, String>? environment;
+
+  Map<String, String> createBuildEnvVars({required CodeConfig codeConfig}) {
+    final CodeConfig(:targetTriple, :cCompiler) = codeConfig;
+    if (cCompiler == null) {
+      throw UnsupportedError(
+        'CCompilerConfig was not provided but is required for $targetTriple',
+      );
+    }
+    final configuredSdk =
+        (environment ?? Platform.environment)['OHOS_SDK_HOME'];
+    final sdkPath = configuredSdk != null && configuredSdk.isNotEmpty
+        ? configuredSdk
+        : codeConfig.ohosSdkRoot;
+    if (sdkPath == null) {
+      throw UnsupportedError(
+        'OHOS native SDK could not be determined. '
+        'Provide an OHOS CCompilerConfig with build/cmake/ohos.toolchain.cmake '
+        'in its SDK, or set OHOS_SDK_HOME in the hook environment.',
+      );
+    }
+    final exe = Platform.isWindows ? '.exe' : '';
+    final binDir = path.join(sdkPath, 'llvm', 'bin');
+    final clangPath = path.join(binDir, 'clang$exe');
+    final sysroot = path.join(sdkPath, 'sysroot');
+    final clangTarget = switch (targetTriple) {
+      'aarch64-unknown-linux-ohos' => 'aarch64-linux-ohos',
+      'armv7-unknown-linux-ohos' => 'arm-linux-ohos',
+      'x86_64-unknown-linux-ohos' => 'x86_64-linux-ohos',
+
+      _ => throw UnsupportedError('Unsupported OHOS target: $targetTriple'),
+    };
+
+    final targetEnv = targetTriple.replaceAll('-', '_');
+    final linkerEnvVar = 'CARGO_TARGET_${targetEnv.toUpperCase()}_LINKER';
+    final rustFlagsEnvVar = 'CARGO_TARGET_${targetEnv.toUpperCase()}_RUSTFLAGS';
+    final sysrootArg = sysroot.replaceAll(r'\', '/');
+    final includeDir = path
+        .join(sysroot, 'usr', 'include', clangTarget)
+        .replaceAll(r'\', '/');
+    final clangFlags = [
+      '--target=$clangTarget',
+      '--sysroot=$sysrootArg',
+      '-I$includeDir',
+      '-D__MUSL__',
+      if (codeConfig.targetArchitecture == Architecture.arm) '-march=armv7a',
+    ].join(' ');
+    final rustFlags =
+        '-C link-arg=--target=$clangTarget '
+        '-C link-arg=-fuse-ld=lld '
+        '-C link-arg=--sysroot=$sysrootArg';
+    return {
+      'OHOS_SDK_HOME': sdkPath,
+      rustFlagsEnvVar: rustFlags,
+      linkerEnvVar: clangPath,
+      'CC_$targetEnv': clangPath,
+      'CXX_$targetEnv': path.join(binDir, 'clang++$exe'),
+      'AR_$targetEnv': path.join(binDir, 'llvm-ar$exe'),
+      'RANLIB_$targetEnv': path.join(binDir, 'llvm-ranlib$exe'),
+      'CFLAGS_$targetEnv': clangFlags,
+      'CXXFLAGS_$targetEnv': clangFlags,
+      'BINDGEN_EXTRA_CLANG_ARGS_$targetEnv': clangFlags,
     };
   }
 }

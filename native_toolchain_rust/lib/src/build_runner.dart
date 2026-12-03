@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:code_assets/code_assets.dart';
+import 'package:code_assets_ohos/code_assets.dart';
 import 'package:hooks/hooks.dart';
 import 'package:logging/logging.dart';
 import 'package:meta/meta.dart';
@@ -53,7 +53,8 @@ interface class RustBuildRunner {
 
     logger.info('Gathering all data required for the build');
     final codeConfig = input.config.code;
-    final CodeConfig(:targetOS, :targetTriple, :linkMode) = codeConfig;
+    final targetOS = codeConfig.rustTargetOS;
+    final CodeConfig(:targetTriple, :linkMode) = codeConfig;
     final RustBuilder(
       :assetName,
       :cratePath,

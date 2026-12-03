@@ -8,11 +8,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  hooks: ^2.1.0
-  native_toolchain_rust: ^1.1.1
+  hooks: ^2.0.2
+  native_toolchain_rust:
+    path: ../../native_toolchain_rust
 
 dev_dependencies:
-  ffigen: ^23.0.0
+  ffigen: ^21.0.0
   flutter_test:
     sdk: flutter
   integration_test:

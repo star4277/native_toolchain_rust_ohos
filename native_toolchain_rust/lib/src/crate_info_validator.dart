@@ -1,4 +1,4 @@
-import 'package:code_assets/code_assets.dart';
+import 'package:code_assets_ohos/code_assets.dart';
 import 'package:meta/meta.dart';
 import 'package:native_toolchain_rust/src/exception.dart';
 import 'package:native_toolchain_rust/src/toml_parsing.dart';

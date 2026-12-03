@@ -1,3 +1,7 @@
+## Unreleased
+
+- **FEAT**: build Rust libraries for OHOS using the hosted `code_assets_ohos` package and official `hooks`.
+
 ## 1.1.1
 
  - **FIX**: rebuild when the crate's manifest, lockfile, build script or toolchain changes ([#130](https://github.com/GregoryConrad/native_toolchain_rust/issues/130)).

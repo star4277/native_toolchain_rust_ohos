@@ -91,6 +91,19 @@ targets = [
 ]
 ```
 
+### OHOS
+
+This fork requires an OHOS-enabled Flutter SDK. It uses the hosted
+`code_assets_ohos` package and official `hooks`; no Git overrides for those
+dependencies are needed. Other packages in the app must allow the same `hooks`
+version (`2.0.2` with `code_assets_ohos 1.2.1`).
+
+Add the needed targets to `rust-toolchain.toml`: `aarch64-unknown-linux-ohos`,
+`armv7-unknown-linux-ohos`, or `x86_64-unknown-linux-ohos`. The builder reads
+`OHOS_SDK_HOME` when present in the hook environment; otherwise it discovers the
+SDK from the compiler path using `build/cmake/ohos.toolchain.cmake`. This also
+handles SDKs that report Linux to the hook while supplying an OHOS compiler.
+
 ### Android 16 KB page sizes
 On `aarch64-linux-android` and `x86_64-linux-android`, your library is linked to support
 [16 KB page sizes](https://developer.android.com/guide/practices/page-sizes),
