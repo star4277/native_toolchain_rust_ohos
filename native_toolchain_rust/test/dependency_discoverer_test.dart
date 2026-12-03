@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:logging/logging.dart';
-import 'package:native_toolchain_rust/src/dependency_discoverer.dart';
+import 'package:native_toolchain_rust_ohos/src/dependency_discoverer.dart';
 import 'package:path/path.dart' as path;
 import 'package:test/test.dart';
 

@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## native_toolchain_rust_ohos 1.1.1
+
+- First release of the OHOS fork under the `native_toolchain_rust_ohos` package name.
+
 ## 2026-11-14
 
 ### Changes

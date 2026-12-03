@@ -1,4 +1,4 @@
-import 'package:native_toolchain_rust/src/build_runner.dart';
+import 'package:native_toolchain_rust_ohos/src/build_runner.dart';
 import 'package:path/path.dart' as path;
 import 'package:test/test.dart';
 

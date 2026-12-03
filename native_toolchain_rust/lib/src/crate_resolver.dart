@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:meta/meta.dart';
-import 'package:native_toolchain_rust/src/exception.dart';
+import 'package:native_toolchain_rust_ohos/src/exception.dart';
 import 'package:path/path.dart' as path;
 
 @internal

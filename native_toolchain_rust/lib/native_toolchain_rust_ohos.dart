@@ -4,15 +4,15 @@ import 'package:code_assets_ohos/code_assets.dart';
 import 'package:hooks/hooks.dart';
 import 'package:logging/logging.dart';
 import 'package:meta/meta.dart';
-import 'package:native_toolchain_rust/src/build_environment.dart';
-import 'package:native_toolchain_rust/src/build_runner.dart';
-import 'package:native_toolchain_rust/src/crate_info_validator.dart';
-import 'package:native_toolchain_rust/src/crate_resolver.dart';
-import 'package:native_toolchain_rust/src/dependency_discoverer.dart';
-import 'package:native_toolchain_rust/src/process_runner.dart';
-import 'package:native_toolchain_rust/src/toml_parsing.dart';
+import 'package:native_toolchain_rust_ohos/src/build_environment.dart';
+import 'package:native_toolchain_rust_ohos/src/build_runner.dart';
+import 'package:native_toolchain_rust_ohos/src/crate_info_validator.dart';
+import 'package:native_toolchain_rust_ohos/src/crate_resolver.dart';
+import 'package:native_toolchain_rust_ohos/src/dependency_discoverer.dart';
+import 'package:native_toolchain_rust_ohos/src/process_runner.dart';
+import 'package:native_toolchain_rust_ohos/src/toml_parsing.dart';
 
-export 'package:native_toolchain_rust/src/exception.dart';
+export 'package:native_toolchain_rust_ohos/src/exception.dart';
 
 /// The mode to build the Rust crate with.
 enum BuildMode {

@@ -1,5 +1,5 @@
-name: native_toolchain_rust_workspace
-repository: https://github.com/GregoryConrad/native_toolchain_rust
+name: native_toolchain_rust_ohos_workspace
+repository: https://github.com/star4277/native_toolchain_rust_ohos
 publish_to: none
 
 environment:

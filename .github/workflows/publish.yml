@@ -1,12 +1,14 @@
 name: Publish Release(s)
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - "*"
 
 jobs:
   publish_github_release:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       # NOTE: Required to create the release
@@ -16,6 +18,7 @@ jobs:
       - uses: softprops/action-gh-release@v1
 
   publish_pub_release:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       # NOTE: Required to publish the packages

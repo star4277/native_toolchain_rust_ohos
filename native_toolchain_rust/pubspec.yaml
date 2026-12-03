@@ -1,11 +1,11 @@
-name: native_toolchain_rust
+name: native_toolchain_rust_ohos
 description: >
-  Rust support for Dart's build hooks.
-  Automatically builds and bundles your Rust code with your Dart code!
+  Rust support for Dart build hooks on OHOS Flutter. Automatically builds and
+  bundles Rust libraries as native assets for your Flutter application.
 version: 1.1.1
-homepage: https://github.com/GregoryConrad/native_toolchain_rust
-repository: https://github.com/GregoryConrad/native_toolchain_rust
-issue_tracker: https://github.com/GregoryConrad/native_toolchain_rust/issues
+homepage: https://github.com/star4277/native_toolchain_rust_ohos
+repository: https://github.com/star4277/native_toolchain_rust_ohos
+issue_tracker: https://github.com/star4277/native_toolchain_rust_ohos/issues
 resolution: workspace
 
 environment:

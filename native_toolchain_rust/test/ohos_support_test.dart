@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:code_assets_ohos/code_assets.dart';
 import 'package:hooks/hooks.dart';
-import 'package:native_toolchain_rust/src/build_environment.dart';
-import 'package:native_toolchain_rust/src/config_mapping.dart';
+import 'package:native_toolchain_rust_ohos/src/build_environment.dart';
+import 'package:native_toolchain_rust_ohos/src/config_mapping.dart';
 import 'package:path/path.dart' as path;
 import 'package:test/test.dart';
 

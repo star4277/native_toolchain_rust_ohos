@@ -9,7 +9,7 @@ dependencies:
   flutter:
     sdk: flutter
   hooks: ^2.0.2
-  native_toolchain_rust:
+  native_toolchain_rust_ohos:
     path: ../../native_toolchain_rust
 
 dev_dependencies:
